@@ -21,10 +21,16 @@ export class BuildRouteTableUseCase {
         pathRewrite: { '^/api/auth': '' },
       }),
       new RouteConfig({
-        name: 'users-admin-promote',
+        name: 'auth-admin-promote',
         prefix: '/api/admin/promote',
-        target: usersUrl,
-        pathRewrite: { '^/api': '' },
+        target: authUrl,
+        pathRewrite: { '^/api/admin/promote': '/promote' },
+      }),
+      new RouteConfig({
+        name: 'auth-admin-resync',
+        prefix: '/api/admin/resync-users',
+        target: authUrl,
+        pathRewrite: { '^/api/admin/resync-users': '/admin/resync-users' },
       }),
       new RouteConfig({
         name: 'orders-admin-metrics',

@@ -10,10 +10,13 @@ async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule, { bodyParser: false });
 
   app.enableCors();
-  app.useGlobalFilters(new GlobalExceptionFilter());
 
-  await app.init();
+  // Montar los proxies ANTES de app.init() para que Express los evalúe
+  // antes del routing de Nest y de su NotFoundException catch-all.
   app.get(ProxyRegistrar).registerOn(app);
+
+  app.useGlobalFilters(new GlobalExceptionFilter());
+  await app.init();
 
   const port = app.get(ConfigService).get<number>('PORT') ?? 8080;
   await app.listen(port);
